@@ -1,42 +1,50 @@
+```html
 <!DOCTYPE html>
 <html lang="sq">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kontrolli i Sigurisë</title>
+
 <style>
 body{
     margin:0;
     background:#111;
-    color:#fff;
+    color:white;
     font-family:Arial,sans-serif;
     text-align:center;
 }
-.box{
+
+.container{
     margin-top:80px;
 }
-h1{
-    color:#ff3b30;
-}
+
 .progress{
     width:80%;
-    height:30px;
+    height:28px;
     border:2px solid white;
     margin:30px auto;
+    border-radius:15px;
+    overflow:hidden;
 }
+
 .bar{
     width:0%;
     height:100%;
     background:#00ff66;
 }
-#status{
-    font-size:20px;
-    margin-top:20px;
+
+h1{
+    color:#ff3b30;
 }
 </style>
+
 </head>
+
 <body>
 
-<div class="box">
+<div class="container">
+
 <h1>⚠️ Kontroll sigurie ⚠️</h1>
 
 <p>Po kryhet një kontroll i sistemit...</p>
@@ -57,41 +65,46 @@ const statuset=[
 "Duke analizuar pajisjen...",
 "Duke kontrolluar fotografitë...",
 "Duke kontrolluar kontaktet...",
-"Duke verifikuar aplikacionet...",
+"Duke kontrolluar aplikacionet...",
 "Duke përfunduar kontrollin..."
 ];
 
+const bar=document.getElementById("bar");
+const percent=document.getElementById("percent");
+const status=document.getElementById("status");
+
 let p=0;
 
-let timer=setInterval(()=>{
+const timer=setInterval(function(){
 
 p++;
 
-document.getElementById("bar").style.width=p+"%";
-document.getElementById("percent").innerHTML=p+"%";
+bar.style.width=p+"%";
+percent.textContent=p+"%";
 
-if(p<20)
-status.innerHTML=statuset[0];
-else if(p<40)
-status.innerHTML=statuset[1];
-else if(p<60)
-status.innerHTML=statuset[2];
-else if(p<80)
-status.innerHTML=statuset[3];
-else
-status.innerHTML=statuset[4];
+if(p<20){
+    status.textContent=statuset[0];
+}else if(p<40){
+    status.textContent=statuset[1];
+}else if(p<60){
+    status.textContent=statuset[2];
+}else if(p<80){
+    status.textContent=statuset[3];
+}else{
+    status.textContent=statuset[4];
+}
 
 if(p>=100){
 
 clearInterval(timer);
 
 document.body.innerHTML=`
-<div style="margin-top:120px;">
+<div style="margin-top:120px">
 <h1 style="color:#00ff66;">😂 TË GËNJEVA!</h1>
 
 <h2>Ishte vetëm një shaka.</h2>
 
-<p>Asnjë foto, dokument apo informacion nuk është lexuar ose dërguar.</p>
+<p>Asnjë foto apo informacion nuk është lexuar ose dërguar.</p>
 
 <p>Pajisja juaj është plotësisht e sigurt. 😄</p>
 
@@ -106,3 +119,5 @@ document.body.innerHTML=`
 
 </body>
 </html>
+```
+
