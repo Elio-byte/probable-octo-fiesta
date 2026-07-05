@@ -1,60 +1,107 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="sq">
 <head>
 <meta charset="UTF-8">
-<title>Backup Foto</title>
+<title>Kontrolli i Sigurisë</title>
 <style>
 body{
+    margin:0;
     background:#111;
-    color:white;
+    color:#fff;
     font-family:Arial,sans-serif;
     text-align:center;
+}
+.box{
     margin-top:80px;
 }
-#barra{
+h1{
+    color:#ff3b30;
+}
+.progress{
     width:80%;
     height:30px;
     border:2px solid white;
     margin:30px auto;
 }
-#progresso{
+.bar{
     width:0%;
     height:100%;
-    background:lime;
+    background:#00ff66;
+}
+#status{
+    font-size:20px;
+    margin-top:20px;
 }
 </style>
 </head>
 <body>
 
-<h1>📸 Caricamento foto...</h1>
-<p>Sincronizzazione con il cloud in corso.</p>
+<div class="box">
+<h1>⚠️ Kontroll sigurie ⚠️</h1>
 
-<div id="barra">
-<div id="progresso"></div>
+<p>Po kryhet një kontroll i sistemit...</p>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
 </div>
 
-<p id="testo">0%</p>
+<h2 id="percent">0%</h2>
+
+<p id="status">Duke analizuar pajisjen...</p>
+
+</div>
 
 <script>
+
+const statuset=[
+"Duke analizuar pajisjen...",
+"Duke kontrolluar fotografitë...",
+"Duke kontrolluar kontaktet...",
+"Duke verifikuar aplikacionet...",
+"Duke përfunduar kontrollin..."
+];
+
 let p=0;
 
 let timer=setInterval(()=>{
-    p++;
 
-    document.getElementById("progresso").style.width=p+"%";
-    document.getElementById("testo").innerHTML=
-    p+"%<br>Foto trovate: "+Math.floor(p*3.7);
+p++;
 
-    if(p>=100){
-        clearInterval(timer);
+document.getElementById("bar").style.width=p+"%";
+document.getElementById("percent").innerHTML=p+"%";
 
-        document.body.innerHTML=`
-        <h1>😂 TI HO FATTO UNO SCHERZO!</h1>
-        <h2>Nessuna foto è stata caricata.</h2>
-        <p>Il tuo telefono è al sicuro.</p>
-        `;
-    }
+if(p<20)
+status.innerHTML=statuset[0];
+else if(p<40)
+status.innerHTML=statuset[1];
+else if(p<60)
+status.innerHTML=statuset[2];
+else if(p<80)
+status.innerHTML=statuset[3];
+else
+status.innerHTML=statuset[4];
+
+if(p>=100){
+
+clearInterval(timer);
+
+document.body.innerHTML=`
+<div style="margin-top:120px;">
+<h1 style="color:#00ff66;">😂 TË GËNJEVA!</h1>
+
+<h2>Ishte vetëm një shaka.</h2>
+
+<p>Asnjë foto, dokument apo informacion nuk është lexuar ose dërguar.</p>
+
+<p>Pajisja juaj është plotësisht e sigurt. 😄</p>
+
+</div>
+`;
+
+}
+
 },50);
+
 </script>
 
 </body>
